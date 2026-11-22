@@ -15,7 +15,7 @@ By Aiman Malib · Sasa Teguh · Made for the JRPG Crypto Browser Games Jam on Do
 
 **[▶ Play](https://aimanmalib.github.io/hash-hunters/)** · [How to play](#how-to-play) · [Crypto mechanics](#how-the-crypto-part-works) · [Bahasa Melayu](README.ms.md)
 
-<img src="docs/battle.png" width="280" alt="Battle screen: a purple Void monster hatched from Sepolia block 12,189,273, with the block hash, transaction count and fullness shown above the fight">&nbsp;&nbsp;<img src="docs/game-over.png" width="280" alt="Game over screen showing floor 5 reached, the block range played, and a button to copy a challenge link">
+<img src="docs/battle.png" width="280" alt="Battle screen: a green Leaf monster named Bokbok hatched from Sepolia block 12,189,291, with the block hash, transaction count and fullness shown above the fight">&nbsp;&nbsp;<img src="docs/game-over.png" width="280" alt="Game over screen showing floor 5 reached, the block range played, and a button to copy a challenge link">
 
 </div>
 
