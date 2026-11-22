@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hash Hunters</title>
+<meta name="description" content="A tiny browser JRPG where every monster hatches from a real Ethereum Sepolia block hash. No wallet needed.">
+<meta property="og:title" content="Hash Hunters">
+<meta property="og:description" content="Every floor is a real block. Your gas fills with each new block, and so does the monster's front-run meter.">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><rect x='2' y='2' width='6' height='6' fill='%235b8cff'/><rect x='3' y='4' width='1' height='1' fill='white'/><rect x='6' y='4' width='1' height='1' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <span id="chain" class="chain"></span>
+    <span id="ticker" class="ticker"></span>
+  </header>
+
+  <section id="title" class="screen">
+    <div class="logo-wrap">
+      <canvas id="logo-a" width="80" height="80" class="sprite"></canvas>
+      <h1 data-t="title"></h1>
+      <p class="tagline" data-t="tagline"></p>
+    </div>
+    <div class="stack">
+      <button id="btn-start" class="primary" data-t="start_live"></button>
+      <button id="btn-challenge" class="secondary" hidden></button>
+      <p id="best" class="muted center"></p>
+      <div class="row">
+        <button id="btn-lang" class="ghost"></button>
+        <button id="btn-sound" class="ghost"></button>
+      </div>
+    </div>
+    <div class="win">
+      <h2 data-t="how_title"></h2>
+      <ol id="how-list" class="how"></ol>
+      <p class="chart" data-t="chart"></p>
+    </div>
+  </section>
+
+  <section id="mining" class="screen" hidden>
+    <div class="win center">
+      <div class="pick">⛏</div>
+      <h2 id="mining-t"></h2>
+      <p id="mining-s" class="muted"></p>
+      <div class="loader"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section id="battle" class="screen" hidden>
+    <div class="bar"><b id="floor"></b><button id="btn-quit" class="ghost small" data-t="quit"></button></div>
+    <div id="blockcard" class="win blockcard"></div>
+    <div class="arena">
+      <div class="side enemy" id="e-wrap">
+        <div class="win info">
+          <div class="nm"><b id="e-name"></b> <span id="e-el" class="el"></span></div>
+          <div class="hp"><i id="e-hpbar"></i></div>
+          <div class="sub"><span id="e-hp"></span><span id="e-stats"></span></div>
+          <div id="e-charge" class="pips"></div>
+        </div>
+        <canvas id="e-sprite" width="120" height="120" class="sprite big"></canvas>
+      </div>
+      <div class="side hero" id="p-wrap">
+        <canvas id="p-sprite" width="80" height="96" class="sprite"></canvas>
+        <div class="win info">
+          <div class="nm"><b>Hero</b> <span id="p-el" class="el"></span></div>
+          <div class="hp"><i id="p-hpbar"></i></div>
+          <div class="sub"><span id="p-hp"></span><span id="p-stats"></span></div>
+          <div id="p-gas" class="pips"></div>
+        </div>
+      </div>
+    </div>
+    <div id="cmds" class="cmds"></div>
+    <div id="log" class="win log" aria-live="polite"></div>
+  </section>
+
+  <section id="perk" class="screen" hidden>
+    <div class="win center">
+      <h2 id="perk-title"></h2>
+      <div id="perks" class="stack"></div>
+    </div>
+  </section>
+
+  <section id="over" class="screen" hidden>
+    <div class="win center">
+      <h1 data-t="over_title"></h1>
+      <p id="over-score" class="big-text"></p>
+      <p id="over-blocks" class="muted"></p>
+      <p id="over-best"></p>
+    </div>
+    <div class="stack">
+      <button id="btn-share" class="primary" data-t="share"></button>
+      <p id="copied" class="muted center"></p>
+      <button id="btn-same" class="secondary" data-t="retry_same"></button>
+      <button id="btn-retry" class="secondary" data-t="retry"></button>
+      <button id="btn-home" class="ghost" data-t="menu"></button>
+    </div>
+  </section>
+</main>
+<script src="i18n.js"></script>
+<script src="game.js"></script>
+<script>
+  // title sprite: a monster hatched from a fixed demo hash
+  document.addEventListener('DOMContentLoaded', () => {
+    drawMonster(document.getElementById('logo-a'), makeMonster({ hash: '0x5b8c00ffee1d2a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f80910203', txs: 50, fullness: 0.4 }, 1));
+  });
+</script>
+</body>
+</html>
